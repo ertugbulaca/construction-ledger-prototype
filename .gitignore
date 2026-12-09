@@ -1,0 +1,34 @@
+# Ortam Değişkenleri & Gizli Anahtarlar
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Veritabanı, Yüklenen PDF Arşivi ve JWT Secret
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# İşletim Sistemi & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
