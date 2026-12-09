@@ -53,3 +53,68 @@
 
 ```bash
 cp .env.example .env
+```
+
+`.env` dosyasını açarak JWT gizli anahtarını ve ilk kurulum yönetici bilgilerini düzenleyin:
+
+```env
+JWT_SECRET_KEY="uzun-ve-rastgele-bir-anahtar"
+ADMIN_EMAIL="admin@buildledger.example"
+ADMIN_PASSWORD="ChangeMe2026!"
+```
+
+> **İsteğe Bağlı (Önceden Hash'lenmiş Şifre):** `.env` dosyasında düz metin yerine doğrudan `bcrypt` hash kullanmak için aşağıdaki komutu çalıştırıp çıktıyı `ADMIN_PASSWORD_HASH` alanına yazabilirsiniz:
+>
+> ```bash
+> .venv/bin/python3 -c "import bcrypt; print(bcrypt.hashpw(b'YeniGucluSifreniz', bcrypt.gensalt()).decode())"
+> ```
+>
+> Giriş yaptıktan sonra sol menüdeki **Şifre** bölümünden parolanızı dilediğiniz zaman güncelleyebilirsiniz.
+
+### 2. Bağımlılıkları Kurun ve Arayüzü Derleyin
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r backend/requirements.txt
+npm --prefix frontend install
+npm --prefix frontend run build
+```
+
+### 3. Uygulamayı Başlatın
+
+* **macOS / Linux:**
+  ```bash
+  ./start.sh
+  ```
+* **Windows:**
+  Proje dizinindeki `start.bat` dosyasına çift tıklayın.
+
+Uygulama ayağa kalktığında tarayıcınızdan şu adrese gidin:
+* **Adres:** `http://127.0.0.1:8000`
+* **Varsayılan Demo Giriş:** `admin@buildledger.example` / `ChangeMe2026!` *(İlk çalıştırmada anonim örnek şantiye ve daire verileri otomatik olarak oluşturulur.)*
+
+---
+
+## Geliştirme Modu (Hot-Reload)
+
+Backend ve frontend'i geliştirme modunda ayrı terminallerde çalıştırmak için:
+
+```bash
+# Terminal 1 — Backend (Port 8000)
+.venv/bin/uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
+```
+
+```bash
+# Terminal 2 — Frontend (Port 5173)
+npm --prefix frontend run dev
+```
+
+---
+
+## Otomatik Testler
+
+PDF ayrıştırıcı, `401` güvenlik koruması, mükerrer kayıt engeli, şantiye izolasyonu ve RBAC yetki testlerini çalıştırmak için:
+
+```bash
+PYTHONPATH=backend .venv/bin/pytest -v backend/tests
+```
