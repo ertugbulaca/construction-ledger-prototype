@@ -77,7 +77,7 @@ ADMIN_PASSWORD="ChangeMe2026!"
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r backend/requirements.txt
+.venv/bin/python3 -m pip install -r backend/requirements.txt
 npm --prefix frontend install
 npm --prefix frontend run build
 ```
@@ -90,6 +90,8 @@ npm --prefix frontend run build
   ```
 * **Windows:**
   Proje dizinindeki `start.bat` dosyasına çift tıklayın.
+
+Başlatıcılar Python bağımlılıklarını gerektiğinde kurar. Mevcut fakat eksik bir `.venv` klasörü otomatik silinmez; içindeki veriler korunur ve ortamı düzeltmeniz veya kendiniz kaldırmanız istenir.
 
 Uygulama ayağa kalktığında tarayıcınızdan şu adrese gidin:
 * **Adres:** `http://127.0.0.1:8000`

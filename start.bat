@@ -39,7 +39,12 @@ if not defined PY_CMD (
 )
 
 if not exist ".venv\Scripts\python.exe" (
-    if exist ".venv" rmdir /S /Q ".venv"
+    if exist ".venv" (
+        echo [HATA] .venv klasoru mevcut ancak Python bulunamadi.
+        echo Mevcut ortam korunuyor; duzeltin veya kendiniz kaldirip tekrar deneyin.
+        pause
+        exit /b 1
+    )
     echo [1/2] Python sanal ortami olusturuluyor...
     %PY_CMD% -m venv .venv
     if errorlevel 1 (
@@ -49,9 +54,9 @@ if not exist ".venv\Scripts\python.exe" (
     )
 )
 
-if not exist ".venv\Scripts\uvicorn.exe" (
+".venv\Scripts\python.exe" -c "import fastapi, uvicorn, sqlalchemy, pydantic, pydantic_settings, bcrypt, jwt, pdfplumber, multipart, dotenv, httpx, pytest" >nul 2>nul
+if errorlevel 1 (
     echo [2/2] Gerekli Python paketleri kuruluyor...
-    ".venv\Scripts\python.exe" -m pip install --upgrade pip >nul 2>nul
     ".venv\Scripts\python.exe" -m pip install -r backend\requirements.txt
     if errorlevel 1 (
         echo [HATA] Paket kurulumu basarisiz oldu.
@@ -77,7 +82,7 @@ if not exist "frontend\dist\index.html" (
 echo.
 echo [OK] Sunucu baslatiliyor: http://127.0.0.1:8000
 start "" cmd /c "timeout /t 2 /nobreak >nul && start http://127.0.0.1:8000"
-".venv\Scripts\uvicorn.exe" app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+".venv\Scripts\python.exe" -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 
 echo.
 echo Sunucu durduruldu.
