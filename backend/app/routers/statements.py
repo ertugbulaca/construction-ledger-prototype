@@ -213,6 +213,7 @@ async def preview_statement_pdf(
         statement_id=st.id,
         original_filename=st.original_filename,
         file_size=st.file_size,
+        detected_bank=parsed.detected_bank,
         account_holder=st.account_holder,
         iban=st.iban,
         period_start=st.period_start,

@@ -113,6 +113,7 @@ export interface StatementPreview {
   statement_id: number;
   original_filename: string;
   file_size: number;
+  detected_bank?: string | null;
   account_holder: string | null;
   iban: string | null;
   period_start: string | null;

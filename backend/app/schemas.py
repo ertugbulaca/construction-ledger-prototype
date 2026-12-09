@@ -240,6 +240,7 @@ class StatementPreviewResponse(BaseModel):
     statement_id: int
     original_filename: str
     file_size: int
+    detected_bank: Optional[str] = None
     account_holder: Optional[str] = None
     iban: Optional[str] = None
     period_start: Optional[date] = None

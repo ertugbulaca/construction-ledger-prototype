@@ -12,7 +12,9 @@
 * **Tahsilat & Gider Takibi:** İşlem yönü (Giren/Çıkan), kategori ve metin bazlı gelişmiş filtreleme. Daire bağlantılı bir tahsilat güncellendiğinde veya silindiğinde ilgili dairenin ödenen tutarı otomatik olarak yeniden hesaplanır.
 
 ### 2. Akıllı PDF Banka Ekstresi Okuma & Arşivleme
-* **Sunucu Taraflı Ayrıştırma:** Yüklenen PDF banka hesap dökümleri backend tarafında `pdfplumber` ile okunur; tarih (`GG.AA.YYYY` → ISO), kişi/kurum adı, işlem etiketi, gelir/gider yönü (`+/-`) ve Türk para birimi formatı (`221.050,00 TL` → `Decimal`) otomatik olarak ayrıştırılır.
+* **Çoklu Banka Desteği:** Garanti BBVA, Ziraat, İş Bankası, Yapı Kredi, Akbank, VakıfBank, Halkbank, QNB/Enpara, TEB, DenizBank, Kuveyt Türk ve diğer Türk bankaları IBAN kodu ve ekstre metinlerinden tanınır; algılanan banka önizlemede gösterilir.
+* **Esnek Ekstre Ayrıştırma:** Başlık adları ve sütun sırası otomatik belirlenir; tarih/saat, valör, tek tutar veya borç/alacak sütunları, bakiye farkından yön çıkarımı ve açıklama metinleri desteklenir. Çizgili, yatay çizgili ve çizgisiz tablolar için birden fazla okuma yöntemi vardır. Taranmış, metin katmanı olmayan PDF'ler desteklenmez.
+* **Kişi/Kurum Ayıklama:** Açıklama başındaki ad/kurum, `GÖNDEREN:` / `ALICI:` alanları veya `FAST - KİŞİ ADI - ...` biçimlerinden otomatik belirlenir.
 * **Onaylı Önizleme Ekranı:** Ayrıştırılan kayıtlar doğrudan bilançoya yazılmaz; kullanıcı önce düzenlenebilir bir önizleme tablosunda kayıtları kontrol edip onayladıktan sonra aktarır.
 * **Mükerrer Kayıt Koruması:** Aynı tarih, yön, tutar ve açıklamaya sahip işlemler **SHA-256** parmak izi ile tespit edilerek çift kayıt oluşumu engellenir.
 * **Belge Arşivi:** Orijinal PDF ekstreleri ilgili şantiye altında güvenle saklanır, istenildiğinde indirilebilir veya bağlı işlemleriyle birlikte silinebilir.

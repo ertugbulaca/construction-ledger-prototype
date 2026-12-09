@@ -150,10 +150,17 @@ export const PdfImportModal: React.FC<PdfImportModalProps> = ({
             <div className="text-[11px] text-emerald-400 font-semibold uppercase tracking-wider">
               {siteName} • Sunucu Taraflı PDF Ayrıştırma
             </div>
-            <h3 className="text-base font-bold">
-              {preview
-                ? `Ekstre Önizleme & Onay (${preview.original_filename})`
-                : 'Garanti BBVA PDF Banka Ekstresi Yükle'}
+            <h3 className="text-base font-bold flex flex-wrap items-center gap-2">
+              <span>
+                {preview
+                  ? `Ekstre Önizleme & Onay (${preview.original_filename})`
+                  : 'Banka Hesap Hareketleri PDF Ekstresi Yükle'}
+              </span>
+              {preview?.detected_bank && (
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-semibold">
+                  {preview.detected_bank}
+                </span>
+              )}
             </h3>
           </div>
           <button
@@ -216,10 +223,10 @@ export const PdfImportModal: React.FC<PdfImportModalProps> = ({
                   <>
                     <Upload className="w-11 h-11 text-emerald-600 mx-auto mb-3" />
                     <div className="text-sm font-bold text-slate-800">
-                      Garanti BBVA Hesap Hareketleri PDF Dosyasını Sürükleyin veya Seçin
+                      Banka Hesap Hareketleri PDF Dosyasını Sürükleyin veya Seçin
                     </div>
-                    <p className="text-xs text-slate-500 mt-1.5 max-w-md mx-auto leading-relaxed">
-                      Tarih, ilk <code>-</code> öncesi kişi/kurum adı, kategori etiketi, gelir/gider yönü ve Türk sayı formatı otomatik ayrıştırılır. Veriler onayınız olmadan bilançoya yazılmaz.
+                    <p className="text-xs text-slate-500 mt-1.5 max-w-lg mx-auto leading-relaxed">
+                      <strong>Garanti BBVA, Ziraat, İş Bankası, Yapı Kredi, Akbank, VakıfBank, Halkbank, QNB/Enpara, TEB, DenizBank, Kuveyt Türk</strong> ve diğer Türk bankalarının PDF ekstrelerini başlık yapısına göre otomatik ayrıştırır. Veriler onayınız olmadan bilançoya yazılmaz.
                     </p>
                     <button
                       type="button"
